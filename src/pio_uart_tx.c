@@ -51,10 +51,7 @@ static uint32_t pio_uart_build_frame(pio_uart_inst_t *inst, const uint32_t data)
 
 void pio_uart_write_blocking(pio_uart_inst_t *inst, const uint32_t *data, size_t len) {
     for (size_t i = 0; i < len; i++) {
-        printf("Sending data: 0x%X\n", data[i]);
         uint32_t frame = pio_uart_build_frame(inst, data[i]);
-        printf("Built frame: 0x%X\n", frame);
         pio_sm_put_blocking(inst->config.pio, inst->config.sm_tx, frame);
-        printf("Frame sent: 0x%X\n", frame);
     }
 }

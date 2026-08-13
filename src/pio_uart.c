@@ -39,7 +39,7 @@ pio_uart_error_t pio_uart_init(pio_uart_inst_t *inst, const pio_uart_config_t *c
         }
     } else {
         inst->config.sm_tx = config->sm_tx;
-        if (!pio_sm_is_claimed(inst->config.pio, inst->config.sm_tx)) {
+        if (pio_sm_is_claimed(inst->config.pio, inst->config.sm_tx)) {
             return PIO_UART_ERROR_SM_CLAIM_FAILED; // Specified state machine is not available
         }
     }
@@ -90,6 +90,8 @@ pio_uart_error_t pio_uart_init(pio_uart_inst_t *inst, const pio_uart_config_t *c
         return PIO_UART_ERROR_ADD_PROGRAM_FAILED; // Failed to add program
     }
 
+    pio_gpio_init(inst->config.pio, inst->config.pin_tx);
+    pio_sm_set_consecutive_pindirs(inst->config.pio, inst->config.sm_tx, inst->config.pin_tx, 1, true);
     pio_sm_config tx_config = pio_get_default_sm_config();
     sm_config_set_out_pins(&tx_config, inst->config.pin_tx, 1);
     sm_config_set_out_shift(&tx_config, true, true, frame_size);

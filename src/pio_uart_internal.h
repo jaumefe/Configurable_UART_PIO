@@ -19,7 +19,7 @@ static inline uint8_t frame_size_in_bits(const pio_uart_inst_t *inst) {
 }
 
 static inline uint32_t pio_uart_rx_sample_count(const pio_uart_inst_t *inst) {
-    return pio_uart_frame_size_in_bits(inst) - 1u; // In RX, bit start is not sampled.
+    return frame_size_in_bits(inst) - 1u; // In RX, bit start is not sampled.
 }
 
 static inline uint32_t pio_uart_rx_data_shift(const pio_uart_inst_t *inst) {

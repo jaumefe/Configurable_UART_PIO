@@ -1,6 +1,10 @@
 #ifndef PIO_UART_H
 #define PIO_UART_H
 
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
 #include "hardware/pio.h"
 
 #define PIO_UART_PIO_AUTO   NULL

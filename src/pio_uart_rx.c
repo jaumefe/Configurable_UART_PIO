@@ -4,7 +4,10 @@
 
 
 static uint32_t pio_uart_rx_extract_data(const pio_uart_inst_t *inst, uint32_t raw_frame) {
-    return (raw_frame >> pio_uart_rx_data_shift(inst)) & data_mask(inst->config.data_bits);
+    uint32_t mask = data_mask(inst->config.data_bits);
+    uint32_t data = (raw_frame >> pio_uart_rx_data_shift(inst)) & mask;
+
+    return (inst->config.idle_level == PIO_UART_IDLE_LOW) ? (data ^ mask) : data;
 }
 
 static bool pio_uart_rx_parity_ok(const pio_uart_inst_t *inst, uint32_t raw_frame, uint32_t data) {
@@ -23,6 +26,10 @@ static bool pio_uart_rx_parity_ok(const pio_uart_inst_t *inst, uint32_t raw_fram
     }
 
     bool received = (raw_frame >> pio_uart_rx_parity_pos(inst)) & 1u;
+
+     if (inst->config.idle_level == PIO_UART_IDLE_LOW) {
+        received ^= 1u;
+    }
 
     return received == expected;
 }

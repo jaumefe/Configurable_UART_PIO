@@ -13,7 +13,7 @@ static uint32_t pio_uart_build_frame(pio_uart_inst_t *inst, const uint32_t data)
     uint32_t frame = 0;
     uint8_t pos = 0;
     // Start bit
-    frame |= (inst->config.idle_level == PIO_UART_IDLE_HIGH) ? 0u : 1u;
+    frame |= 0u;
     pos++;
 
 

@@ -15,6 +15,7 @@ pio_uart_config_t pio_uart_default_config(void) {
     config.stop_bits = PIO_UART_STOP_BITS_1;
     config.parity = PIO_UART_PARITY_NONE;
     config.idle_level = PIO_UART_IDLE_HIGH;
+    config.rx_pull = PIO_UART_PULL_AUTO;
     return config; 
 }
 
@@ -60,6 +61,7 @@ pio_uart_init_error_t pio_uart_init(pio_uart_inst_t *inst, const pio_uart_config
     inst->config.stop_bits = config->stop_bits;
     inst->config.parity = config->parity;
     inst->config.idle_level = config->idle_level;
+    inst->config.rx_pull = config->rx_pull;
     uint8_t frame_size = frame_size_in_bits(inst);
 
     pio_uart_idle_level_t idle_level = config->idle_level;
@@ -117,7 +119,25 @@ pio_uart_init_error_t pio_uart_init(pio_uart_inst_t *inst, const pio_uart_config
     }
 
     pio_gpio_init(inst->config.pio, inst->config.pin_rx);
-    gpio_pull_up(inst->config.pin_rx); // Enable pull-up for RX pin
+    switch (inst->config.rx_pull) {
+    case PIO_UART_PULL_UP:
+        gpio_pull_up(inst->config.pin_rx);
+        break;
+    case PIO_UART_PULL_DOWN:
+        gpio_pull_down(inst->config.pin_rx);
+        break;
+    case PIO_UART_PULL_NONE:
+        gpio_disable_pulls(inst->config.pin_rx);
+        break;
+    case PIO_UART_PULL_AUTO:
+    default:
+        if (inst->config.idle_level == PIO_UART_IDLE_HIGH) {
+            gpio_pull_up(inst->config.pin_rx);
+        } else {
+            gpio_pull_down(inst->config.pin_rx);
+        }
+        break;
+    }
     pio_sm_set_consecutive_pindirs(inst->config.pio, inst->config.sm_rx, inst->config.pin_rx, 1, false);
     pio_sm_config rx_config = pio_get_default_sm_config();
     sm_config_set_in_pins(&rx_config, inst->config.pin_rx);

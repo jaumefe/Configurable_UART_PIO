@@ -16,6 +16,7 @@ typedef enum pio_uart_idle_level_e pio_uart_idle_level_t;
 typedef enum pio_uart_data_bits_e pio_uart_data_bits_t;
 typedef enum pio_uart_stop_bits_e pio_uart_stop_bits_t;
 typedef enum pio_uart_parity_e pio_uart_parity_t;
+typedef enum pio_uart_pull_e pio_uart_pull_t;
 typedef enum pio_uart_init_error_e pio_uart_init_error_t;
 typedef enum pio_uart_frame_error_e pio_uart_frame_error_t;
 
@@ -48,6 +49,13 @@ typedef enum pio_uart_parity_e {
     PIO_UART_PARITY_ODD = 2
 } pio_uart_parity_t;
 
+typedef enum pio_uart_pull_e {
+    PIO_UART_PULL_AUTO = 0, // Match the idle level
+    PIO_UART_PULL_NONE,
+    PIO_UART_PULL_UP,
+    PIO_UART_PULL_DOWN
+} pio_uart_pull_t;
+
 typedef enum pio_uart_init_error_e {
     PIO_UART_INIT_ERROR_NONE = 0,
     PIO_UART_INIT_ERROR_SM_CLAIM_FAILED = -1,
@@ -78,6 +86,7 @@ typedef struct pio_uart_config_s {
     pio_uart_stop_bits_t stop_bits;
     pio_uart_parity_t parity;
     pio_uart_idle_level_t idle_level;
+    pio_uart_pull_t rx_pull;
 } pio_uart_config_t;
 
 typedef struct pio_uart_inst_s {

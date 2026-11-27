@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "../include/pio_uart.h"
 
-static inline bool pio_uart_calculate_parity(uint32_t data, pio_uart_data_bits_t data_bits) {
+static bool pio_uart_calculate_parity(uint32_t data, pio_uart_data_bits_t data_bits) {
     bool parity_bit = false;
     for (uint8_t i = 0; i < data_bits; i++) {
         parity_bit ^= (data >> i) & 1u;

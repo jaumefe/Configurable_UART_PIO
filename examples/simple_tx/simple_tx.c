@@ -8,8 +8,8 @@ int main(void) {
     pio_uart_inst_t uart_instance;
     pio_uart_config_t config = pio_uart_default_config();
 
-    pio_uart_error_t init_result = pio_uart_init(&uart_instance, &config);
-    if (init_result != PIO_UART_ERROR_NONE) {
+    pio_uart_init_error_t init_result = pio_uart_init(&uart_instance, &config);
+    if (init_result != PIO_UART_INIT_ERROR_NONE) {
         printf("Failed to initialize PIO UART: %d\n", init_result);
         return -1;
     }
